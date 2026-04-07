@@ -10,7 +10,7 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
           {/* Profile Image */}
           <ProfilePhoto
-            src="/Ankit_profile.jpeg"
+            src="/Ankit2.png"
             alt="Ankit Yadav - Full Stack Developer"
           />
 
@@ -18,7 +18,7 @@ export function About() {
           <div className="text-center lg:text-left">
             <SectionHeader
               title="About Me"
-              subtitle="A passionate Full Stack Developer fresher focused on creating clean, scalable, and user-friendly web applications. Skilled in React, Node.js, Express, MongoDB, PostgreSQL, and Java, with hands-on experience building responsive UIs from Figma designs."
+              subtitle="A passionate Full Stack Developer focused on creating clean, scalable, and user-friendly web applications. Skilled in React, Node.js, Express, MongoDB, PostgreSQL, and Java, with hands-on experience building responsive UIs from Figma designs."
               className="mb-8 lg:mx-0 lg:text-left"
               animate={false}
             />
@@ -42,13 +42,13 @@ export function About() {
           <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-neon-purple/50 before:to-transparent">
             {[
               {
-                year: "Apr 2025 – aug 2025",
-                role: "Full-Stack Developer intern",
+                year: "Apr 2025 – Aug 2025",
+                role: "Full-Stack Developer Intern",
                 company: "TechnoHacks EduTech",
-                desc: "Developed responsive full-stack applications using React.js and Node.js, focusing on clean UI, scalability, and performance.Implemented secure REST APIs with authentication, reusable components, and efficient state management.Worked in an Agile setup, contributing to collaborative development, code reviews, and continuous improvement.",
+                desc: "Developed responsive full-stack applications using React.js and Node.js, focusing on clean UI, scalability, and performance. Implemented secure REST APIs with authentication, reusable components, and efficient state management. Worked in an Agile setup, contributing to collaborative development, code reviews, and continuous improvement.",
               },
               {
-                year: "Oct 2025 - Dec 2025",
+                year: "Oct 2025 – Dec 2025",
                 role: "Customer Support Executive",
                 company: "Airvincible",
                 desc: "Worked in Swiggy customer support, developing strong communication, problem-solving, and time-management skills while handling high-volume customer interactions.",

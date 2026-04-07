@@ -19,6 +19,7 @@ import {
   AlertCircle,
   Loader2,
   Linkedin,
+  Github,
 } from "lucide-react";
 
 /* ======================
@@ -28,27 +29,27 @@ const contactFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .nonempty("Please enter name")
+    .nonempty("Please enter your name")
     .min(3, "Name must be at least 3 characters")
     .max(50, "Name must be less than 50 characters")
-    .regex(/^[a-zA-Z\s]+$/, "Name should contain only letters"),
+    .regex(/^[a-zA-Z\s]+$/, "Name should only contain letters"),
   email: z
     .string()
     .trim()
-    .nonempty("Please enter email")
+    .nonempty("Please enter your email")
     .email("Invalid email format"),
   subject: z
     .string()
     .trim()
-    .nonempty("Please enter subject")
+    .nonempty("Please enter a subject")
     .min(5, "Subject too short")
     .max(100, "Subject too long"),
   message: z
     .string()
     .trim()
-    .nonempty("Please enter message")
-    .min(10, "Message too short")
-    .max(1000, "Message too long"),
+    .nonempty("Please enter a message")
+    .min(10, "Message is too short")
+    .max(1000, "Message is too long"),
 });
 
 export function Contact() {
@@ -63,12 +64,7 @@ export function Contact() {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
   const onSubmit = async (data) => {
@@ -77,6 +73,8 @@ export function Contact() {
     setErrorMessage("");
 
     try {
+      // ⚠️ Replace these with your actual EmailJS credentials in your .env file:
+      // VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY
       const result = await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -97,7 +95,11 @@ export function Contact() {
       }
     } catch (error) {
       setSubmitStatus("error");
-      setErrorMessage(error?.text || error?.message || "Something went wrong");
+      setErrorMessage(
+        error?.text ||
+          error?.message ||
+          "Something went wrong. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
       setTimeout(() => {
@@ -106,6 +108,25 @@ export function Contact() {
       }, 7000);
     }
   };
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: "Email",
+      val: "ankity9790@gmail.com",
+      href: "mailto:ankity9790@gmail.com",
+      colorClass: "text-neon-purple",
+      bgClass: "bg-neon-purple/10",
+    },
+    {
+      icon: Phone,
+      label: "Phone",
+      val: "+91 9755771590",
+      href: "tel:+919755771590",
+      colorClass: "text-neon-cyan",
+      bgClass: "bg-neon-cyan/10",
+    },
+  ];
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
@@ -118,7 +139,7 @@ export function Contact() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
-          {/* FORM */}
+          {/* CONTACT FORM */}
           <div className="lg:col-span-2">
             <Card className="glass-neon-border glass shadow-[0_0_50px_rgba(0,0,0,0.3)]">
               <CardHeader>
@@ -137,6 +158,7 @@ export function Contact() {
                       </label>
                       <Input
                         {...register("name")}
+                        placeholder="Your full name"
                         disabled={isSubmitting}
                         className={cn(
                           "glass h-14 border-white/10",
@@ -158,6 +180,7 @@ export function Contact() {
                       <Input
                         type="email"
                         {...register("email")}
+                        placeholder="your@email.com"
                         disabled={isSubmitting}
                         className={cn(
                           "glass h-14 border-white/10",
@@ -179,6 +202,7 @@ export function Contact() {
                     </label>
                     <Input
                       {...register("subject")}
+                      placeholder="What's this about?"
                       disabled={isSubmitting}
                       className={cn(
                         "glass h-14 border-white/10",
@@ -200,6 +224,7 @@ export function Contact() {
                     <Textarea
                       rows={6}
                       {...register("message")}
+                      placeholder="Tell me about your project or just say hello..."
                       disabled={isSubmitting}
                       className={cn(
                         "glass border-white/10 resize-none",
@@ -213,7 +238,7 @@ export function Contact() {
                     )}
                   </div>
 
-                  {/* Submit */}
+                  {/* Submit Button */}
                   <Button
                     type="submit"
                     variant="neon"
@@ -234,19 +259,21 @@ export function Contact() {
                     )}
                   </Button>
 
+                  {/* Success State */}
                   {submitStatus === "success" && (
-                    <div className="flex items-center gap-4 glass text-green-400 p-5 rounded-2xl border-green-500/20">
-                      <CheckCircle2 className="h-7 w-7" />
+                    <div className="flex items-center gap-4 glass text-green-400 p-5 rounded-2xl border border-green-500/20">
+                      <CheckCircle2 className="h-7 w-7 shrink-0" />
                       <span className="font-bold">
-                        Message sent! I’ll get back to you shortly.
+                        Message sent! I'll get back to you shortly.
                       </span>
                     </div>
                   )}
 
+                  {/* Error State */}
                   {submitStatus === "error" && (
-                    <div className="flex flex-col gap-2 glass text-red-400 p-5 rounded-2xl border-red-500/20">
+                    <div className="flex flex-col gap-2 glass text-red-400 p-5 rounded-2xl border border-red-500/20">
                       <div className="flex items-center gap-3 font-bold">
-                        <AlertCircle className="h-6 w-6" />
+                        <AlertCircle className="h-6 w-6 shrink-0" />
                         <span>Failed to send message</span>
                       </div>
                       {errorMessage && (
@@ -254,6 +281,10 @@ export function Contact() {
                           {errorMessage}
                         </p>
                       )}
+                      <p className="text-xs opacity-60 pl-9">
+                        Please make sure your EmailJS environment variables are
+                        configured in your .env file.
+                      </p>
                     </div>
                   )}
                 </form>
@@ -261,42 +292,25 @@ export function Contact() {
             </Card>
           </div>
 
-          {/* CONTACT INFO */}
+          {/* CONTACT INFO SIDEBAR */}
           <div className="flex flex-col gap-6">
-            {[
-              {
-                icon: Mail,
-                label: "Email",
-                val: "ankity9790@gmail.com",
-                href: "mailto:ankity9790@gmail.com",
-                color: "neon-purple",
-              },
-              {
-                icon: Phone,
-                label: "Phone",
-                val: "9755771590",
-                href: "tel:9755771590",
-                color: "neon-cyan",
-              },
-            ].map((item, i) => (
+            {contactInfo.map((item, i) => (
               <Card
                 key={i}
                 className="glass group hover:bg-white/5 transition-all duration-300"
               >
                 <CardContent className="p-8">
-                  <div className="flex items-center gap-6">
-                    <div className={`p-4 rounded-2xl bg-${item.color}/10`}>
-                      <item.icon className={`h-8 w-8 text-${item.color}`} />
+                  <div className="flex items-center gap-5">
+                    <div className={`p-4 rounded-2xl ${item.bgClass} shrink-0`}>
+                      <item.icon className={`h-7 w-7 ${item.colorClass}`} />
                     </div>
-
-                    {/* FIXED TEXT WRAP */}
-                    <div className="max-w-[220px] sm:max-w-none">
-                      <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         {item.label}
                       </h3>
                       <a
                         href={item.href}
-                        className="text-xl font-bold text-foreground hover:text-gradient transition break-all sm:break-words"
+                        className="text-base font-bold text-foreground hover:text-gradient transition break-all"
                       >
                         {item.val}
                       </a>
@@ -306,19 +320,53 @@ export function Contact() {
               </Card>
             ))}
 
-            <div className="glass p-8 rounded-3xl text-center border-white/5 opacity-70">
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 group"
-              >
-                <Linkedin className="text-cyan-400 group-hover:scale-110 transition" />
-                <p className="text-sm font-medium italic group-hover:text-cyan-400 transition">
-                  Looking for a developer? Let’s connect!
-                </p>
-              </a>
-            </div>
+            {/* LinkedIn CTA */}
+            <Card className="glass hover:bg-white/5 transition-all duration-300">
+              <CardContent className="p-8">
+                <a
+                  href="https://www.linkedin.com/in/ankit-yadav-a2a875276/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="p-4 rounded-2xl bg-[#0A66C2]/10 shrink-0">
+                    <Linkedin className="h-7 w-7 text-[#0A66C2] group-hover:scale-110 transition" />
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                      LinkedIn
+                    </h3>
+                    <p className="text-sm font-medium text-foreground/80 group-hover:text-[#0A66C2] transition">
+                      Let's connect!
+                    </p>
+                  </div>
+                </a>
+              </CardContent>
+            </Card>
+
+            {/* GitHub CTA */}
+            <Card className="glass hover:bg-white/5 transition-all duration-300">
+              <CardContent className="p-8">
+                <a
+                  href="https://github.com/ankit9790"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="p-4 rounded-2xl bg-white/5 shrink-0">
+                    <Github className="h-7 w-7 text-white group-hover:scale-110 transition" />
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                      GitHub
+                    </h3>
+                    <p className="text-sm font-medium text-foreground/80 group-hover:text-white transition">
+                      See my repositories
+                    </p>
+                  </div>
+                </a>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>

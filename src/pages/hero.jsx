@@ -20,18 +20,14 @@ export function Hero() {
 
   const handleDownloadResume = () => {
     setDownloading(true);
-
-    const link = document.createElement("a");
-    link.href = "/Ankit_Yadav_Resume.pdf";
-    link.download = "Ankit_Yadav_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setTimeout(() => setDownloading(false), 4000);
+    // Opens the Google Drive resume link in a new tab
+    window.open(
+      "https://drive.google.com/file/d/1xhU_GaEdAsxxRn906_ewByJewy5UJqJg/view?usp=sharing",
+      "_blank",
+    );
+    setTimeout(() => setDownloading(false), 2000);
   };
 
-  // ===== ORBIT DATA =====
   const innerSkills = [
     { Icon: SiReact, color: "text-[#61DAFB]", delay: "0s" },
     { Icon: SiNodedotjs, color: "text-[#339933]", delay: "-7.5s" },
@@ -52,7 +48,6 @@ export function Hero() {
       id="home"
       className="min-h-screen relative overflow-hidden flex items-center justify-center"
     >
-      {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.65_0.25_320_/_0.15),transparent_40%),radial-gradient(circle_at_bottom_left,oklch(0.7_0.2_200_/_0.15),transparent_40%)]" />
 
       <div className="container mx-auto px-6 relative z-10 pt-20">
@@ -81,7 +76,7 @@ export function Hero() {
                 size="lg"
                 onClick={handleDownloadResume}
               >
-                Download Resume
+                View Resume
               </Button>
             </div>
 
@@ -95,16 +90,33 @@ export function Hero() {
                 >
                   <CheckCircle2 className="h-5 w-5 text-green-400" />
                   <span className="text-sm font-semibold text-green-400">
-                    Resume downloaded successfully!
+                    Opening resume...
                   </span>
                 </motion.div>
               )}
             </AnimatePresence>
 
+            {/* Social links */}
             <div className="flex gap-6 mt-10 justify-center lg:justify-start">
-              <SiGithub className="h-6 w-6 text-muted-foreground hover:text-white transition" />
-              <SiLinkedin className="h-6 w-6 text-muted-foreground hover:text-white transition" />
-              <SiGmail className="h-6 w-6 text-muted-foreground hover:text-white transition" />
+              <a
+                href="https://github.com/ankit9790"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <SiGithub className="h-6 w-6 text-muted-foreground hover:text-white transition" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ankit-yadav-a2a875276/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <SiLinkedin className="h-6 w-6 text-muted-foreground hover:text-[#0A66C2] transition" />
+              </a>
+              <a href="mailto:ankity9790@gmail.com" aria-label="Gmail">
+                <SiGmail className="h-6 w-6 text-muted-foreground hover:text-[#EA4335] transition" />
+              </a>
             </div>
           </div>
 
@@ -115,7 +127,7 @@ export function Hero() {
               <div className="w-40 h-40 rounded-full bg-gradient-to-tr from-neon-pink via-neon-purple to-neon-cyan p-1 shadow-2xl">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#020617]">
                   <img
-                    src="/Ankit2.jpeg"
+                    src="/Ankit2.png"
                     alt="Ankit Yadav"
                     className="w-full h-full object-cover"
                   />
@@ -123,21 +135,16 @@ export function Hero() {
               </div>
             </div>
 
-            {/* INNER ORBIT */}
             <OrbitRing
               items={innerSkills}
               className="animate-orbit-inner"
               size="p-2.5"
             />
-
-            {/* MIDDLE ORBIT */}
             <OrbitRing
               items={middleSkills}
               className="animate-orbit-middle"
               size="p-3"
             />
-
-            {/* OUTER ORBIT */}
             <OrbitRing
               items={outerSkills}
               className="animate-orbit-outer"
@@ -153,10 +160,6 @@ export function Hero() {
     </section>
   );
 }
-
-/* ======================
-   ORBIT RING COMPONENT
-====================== */
 
 function OrbitRing({ items, className, size }) {
   return (

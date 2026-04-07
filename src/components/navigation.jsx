@@ -9,9 +9,7 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,11 +33,12 @@ export function Navigation() {
     >
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-center">
+          {/* Logo */}
           <div className="text-2xl font-bold tracking-tighter text-gradient">
             <a href="#home">AY</a>
           </div>
 
-          {/* Desktop */}
+          {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (
               <a
@@ -56,7 +55,7 @@ export function Navigation() {
             </div>
           </div>
 
-          {/* Mobile */}
+          {/* Mobile Nav */}
           <div className="md:hidden flex items-center space-x-2">
             <ThemeToggle />
             <Button
@@ -74,7 +73,7 @@ export function Navigation() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Dropdown */}
         {isOpen && (
           <div className="md:hidden mt-4 glass rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300">
             <div className="px-2 pt-2 pb-3 space-y-1">

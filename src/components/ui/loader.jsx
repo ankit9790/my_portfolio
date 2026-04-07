@@ -20,7 +20,7 @@ export function LoadingScreen() {
           <div className="absolute inset-4 rounded-full glass flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-tr from-neon-purple/20 to-neon-cyan/20 animate-pulse-glow will-change-[filter,opacity]" />
             <img
-              src="/profile.webp"
+              src="/Ankit2.png"
               alt="Loading"
               loading="eager"
               className="w-full h-full object-cover opacity-50 grayscale scale-110"
@@ -50,4 +50,3 @@ export function LoadingScreen() {
     </motion.div>
   );
 }
-
